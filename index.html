@@ -1,0 +1,592 @@
+<div id="ks-root-en">
+<style>
+#ks-root-en{
+  --bg:#080B12; --bg-elev:#0F1520; --card:#131A28; --card2:#171F30;
+  --text:#EDF2F9; --text-dim:#8C97AC; --text-faint:#5B6478;
+  --accent:#2BE0F0; --accent-dim:#12414A; --amber:#FDBB3B; --amber-dim:#4A3A14;
+  --green:#38E29A; --green-dim:#15382C; --wa:#25D366;
+  --border:rgba(255,255,255,.08); --border-soft:rgba(255,255,255,.05);
+  --shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+  font-family:'Inter',sans-serif; color:var(--text);
+  display:flex; justify-content:center; align-items:flex-start;
+  padding:20px 0; box-sizing:border-box; min-height:900px;
+}
+#ks-root-en[data-theme="light"]{
+  --bg:#F3F6FA; --bg-elev:#FFFFFF; --card:#FFFFFF; --card2:#F0F4F9;
+  --text:#0E1420; --text-dim:#5B6577; --text-faint:#8993A5;
+  --accent:#0891A6; --accent-dim:#DCF4F7; --amber:#B9770E; --amber-dim:#FCEED2;
+  --green:#0F9D63; --green-dim:#DDF6EA;
+  --border:rgba(10,20,40,.09); --border-soft:rgba(10,20,40,.05);
+  --shadow: 0 30px 60px -25px rgba(20,40,70,.25);
+}
+#ks-root-en *{box-sizing:border-box; margin:0; padding:0;}
+#ks-root-en .phone{
+  width:390px; height:844px; background:var(--bg); border-radius:46px;
+  border:10px solid #04060A; box-shadow:var(--shadow), 0 0 0 2px rgba(255,255,255,.04) inset;
+  position:relative; overflow:hidden; transition:background .4s ease;
+}
+#ks-root-en[data-theme="light"] .phone{ border-color:#0d1420; }
+#ks-root-en .notch{
+  position:absolute; top:0; left:50%; transform:translateX(-50%); width:150px; height:28px;
+  background:#04060A; border-radius:0 0 18px 18px; z-index:50;
+}
+#ks-root-en .statusbar{
+  position:absolute; top:0; left:0; right:0; height:46px; z-index:40;
+  display:flex; align-items:center; justify-content:space-between; padding:0 26px;
+  font-size:13px; font-weight:700; color:var(--text); font-family:'Inter',sans-serif;
+}
+#ks-root-en .screen{
+  position:absolute; inset:0; padding-top:46px; padding-bottom:78px;
+  overflow-y:auto; -ms-overflow-style:none; scrollbar-width:none;
+}
+#ks-root-en .screen::-webkit-scrollbar{display:none;}
+
+/* ===== Splash ===== */
+#ks-root-en .splash{
+  position:absolute; inset:0; z-index:100; background:radial-gradient(120% 100% at 50% 0%, #0F2530 0%, #060A11 60%, #050709 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#ks-root-en .splash.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+#ks-root-en .bolt-wrap{ position:relative; width:110px; height:110px; display:flex; align-items:center; justify-content:center; }
+#ks-root-en .bolt-ring{ position:absolute; inset:0; border-radius:50%; border:1.5px solid var(--accent); opacity:.35; animation:ksPulseRingEn 2.2s ease-out infinite; }
+#ks-root-en .bolt-ring.d2{ animation-delay:.7s; }
+#ks-root-en .bolt-ring.d3{ animation-delay:1.4s; }
+@keyframes ksPulseRingEn{ 0%{transform:scale(.6); opacity:.55;} 100%{transform:scale(1.5); opacity:0;} }
+#ks-root-en .bolt-core{
+  width:64px; height:64px; border-radius:20px; background:linear-gradient(145deg, var(--accent), #0C8C99);
+  display:flex; align-items:center; justify-content:center; box-shadow:0 0 40px 4px rgba(43,224,240,.45);
+}
+#ks-root-en .splash-title{ font-family:'Sora',sans-serif; font-weight:800; font-size:21px; letter-spacing:.3px; color:#fff; }
+#ks-root-en .splash-title span{ color:var(--accent); }
+#ks-root-en .splash-tag{ font-size:11.5px; color:#7C8AA0; letter-spacing:1.5px; }
+#ks-root-en .splash-hash{ position:absolute; bottom:36px; font-size:10.5px; color:#4A5568; letter-spacing:.5px; }
+
+/* ===== Top bar ===== */
+#ks-root-en .topbar{
+  display:flex; align-items:center; justify-content:space-between; padding:14px 18px 10px;
+}
+#ks-root-en .topbar h1{ font-family:'Sora',sans-serif; font-weight:800; font-size:18px; }
+#ks-root-en .icon-btn{
+  width:36px; height:36px; border-radius:11px; background:var(--card); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text);
+}
+
+/* ===== Home hero ===== */
+#ks-root-en .hero{
+  margin:4px 18px 14px; border-radius:22px; padding:20px; position:relative; overflow:hidden;
+  background:linear-gradient(135deg, #0D2530 0%, #0A1826 55%, #0B1220 100%);
+  border:1px solid var(--border);
+}
+#ks-root-en .hero-grid{ position:absolute; inset:0; opacity:.5;
+  background-image:linear-gradient(rgba(43,224,240,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(43,224,240,.07) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+#ks-root-en .hero-content{ position:relative; z-index:2; }
+#ks-root-en .eyebrow{ display:inline-flex; align-items:center; gap:6px; background:rgba(43,224,240,.12); color:var(--accent);
+  font-size:11px; font-weight:700; padding:5px 10px; border-radius:20px; margin-bottom:12px; }
+#ks-root-en .hero h2{ font-family:'Sora',sans-serif; font-weight:800; font-size:21px; color:#fff; line-height:1.4; }
+#ks-root-en .hero h2 em{ font-style:normal; color:var(--accent); }
+#ks-root-en .hero p{ font-size:12.5px; color:#9FB0C4; margin-top:8px; line-height:1.7; max-width:260px; }
+#ks-root-en .hero-cta{ margin-top:16px; display:flex; gap:10px; }
+#ks-root-en .btn-primary{
+  background:var(--accent); color:#05262B; font-weight:800; font-size:12.5px; padding:10px 16px;
+  border-radius:12px; border:none; cursor:pointer; font-family:'Inter',sans-serif;
+}
+#ks-root-en .btn-ghost{
+  background:transparent; color:#fff; font-weight:700; font-size:12.5px; padding:10px 14px;
+  border-radius:12px; border:1px solid rgba(255,255,255,.2); cursor:pointer; font-family:'Inter',sans-serif;
+}
+
+/* ===== Slider ===== */
+#ks-root-en .slider{ margin:0 18px 18px; }
+#ks-root-en .slide-track{ display:flex; overflow-x:auto; gap:10px; scroll-snap-type:x mandatory; -ms-overflow-style:none; scrollbar-width:none; }
+#ks-root-en .slide-track::-webkit-scrollbar{display:none;}
+#ks-root-en .slide{
+  min-width:100%; scroll-snap-align:start; border-radius:18px; padding:16px; display:flex; align-items:center; gap:12px;
+  border:1px solid var(--border);
+}
+#ks-root-en .slide.s1{ background:linear-gradient(120deg, var(--amber-dim), var(--card)); }
+#ks-root-en .slide.s2{ background:linear-gradient(120deg, var(--accent-dim), var(--card)); }
+#ks-root-en .slide.s3{ background:linear-gradient(120deg, var(--green-dim), var(--card)); }
+#ks-root-en .slide-ic{ width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:rgba(255,255,255,.06); }
+#ks-root-en .slide b{ font-size:13px; display:block; margin-bottom:3px; }
+#ks-root-en .slide span{ font-size:11px; color:var(--text-dim); }
+
+/* ===== Section label ===== */
+#ks-root-en .section-label{ display:flex; align-items:center; justify-content:space-between; padding:0 18px; margin:6px 0 12px; }
+#ks-root-en .section-label h3{ font-family:'Sora',sans-serif; font-weight:800; font-size:14.5px; }
+#ks-root-en .section-label a{ font-size:11.5px; color:var(--accent); font-weight:700; cursor:pointer; }
+
+/* ===== quick chips ===== */
+#ks-root-en .chip-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:0 18px; margin-bottom:20px; }
+#ks-root-en .chip{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:12px 6px; display:flex; flex-direction:column; align-items:center; gap:7px; cursor:pointer; }
+#ks-root-en .chip .chip-ic{ width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
+#ks-root-en .chip span{ font-size:9.5px; font-weight:700; text-align:center; line-height:1.3; color:var(--text-dim); }
+
+/* ===== contact row ===== */
+#ks-root-en .contact-row{ display:flex; gap:10px; padding:0 18px; margin-bottom:22px; }
+#ks-root-en .cbtn{ flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; padding:13px 6px; border-radius:16px; border:1px solid var(--border); cursor:pointer; text-decoration:none; }
+#ks-root-en .cbtn.wa{ background:rgba(37,211,102,.1); }
+#ks-root-en .cbtn.call{ background:var(--accent-dim); }
+#ks-root-en .cbtn.mail{ background:var(--amber-dim); }
+#ks-root-en .cbtn span{ font-size:10px; font-weight:700; color:var(--text); }
+
+/* ===== portfolio cards ===== */
+#ks-root-en .p-scroll{ display:flex; gap:12px; overflow-x:auto; padding:0 18px 6px; margin-bottom:22px; -ms-overflow-style:none; scrollbar-width:none; }
+#ks-root-en .p-scroll::-webkit-scrollbar{display:none;}
+#ks-root-en .p-card{ min-width:150px; border-radius:16px; overflow:hidden; border:1px solid var(--border); text-decoration:none; background:var(--card); flex-shrink:0; }
+#ks-root-en .p-thumb{ height:90px; display:flex; align-items:center; justify-content:center; position:relative; }
+#ks-root-en .p-thumb.g1{ background:linear-gradient(135deg,#123B42,#0A1826); }
+#ks-root-en .p-thumb.g2{ background:linear-gradient(135deg,#3A2E10,#1A1408); }
+#ks-root-en .p-thumb.g3{ background:linear-gradient(135deg,#0F3A2A,#0A1E17); }
+#ks-root-en .p-thumb.g4{ background:linear-gradient(135deg,#2A1440,#170A26); }
+#ks-root-en .p-thumb.g5{ background:linear-gradient(135deg,#3A1420,#1E0A10); }
+#ks-root-en .p-card .p-body{ padding:10px 11px; }
+#ks-root-en .p-card b{ font-size:11.5px; color:var(--text); display:block; }
+#ks-root-en .p-card span{ font-size:10px; color:var(--text-faint); }
+
+/* ===== ad placeholder ===== */
+#ks-root-en .ad-slot{ margin:4px 18px 22px; border:1px dashed var(--border); border-radius:14px; padding:12px; text-align:center; color:var(--text-faint); font-size:10.5px; }
+
+/* ===== accordion (services) ===== */
+#ks-root-en .acc{ padding:0 18px; display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+#ks-root-en .acc-item{ border:1px solid var(--border); border-radius:16px; background:var(--card); overflow:hidden; }
+#ks-root-en .acc-head{ display:flex; align-items:center; justify-content:space-between; padding:14px 14px; cursor:pointer; }
+#ks-root-en .acc-head-l{ display:flex; align-items:center; gap:11px; }
+#ks-root-en .acc-ic{ width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+#ks-root-en .acc-head b{ font-size:12.5px; }
+#ks-root-en .acc-head small{ font-size:10px; color:var(--text-faint); display:block; margin-top:2px; }
+#ks-root-en .acc-chevron{ transition:transform .3s ease; color:var(--text-dim); }
+#ks-root-en .acc-item.open .acc-chevron{ transform:rotate(180deg); }
+#ks-root-en .acc-body{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
+#ks-root-en .acc-item.open .acc-body{ max-height:400px; }
+#ks-root-en .acc-body ul{ list-style:none; padding:0 14px 14px; display:flex; flex-direction:column; gap:9px; }
+#ks-root-en .acc-body li{ font-size:11.5px; color:var(--text-dim); display:flex; align-items:center; gap:8px; }
+#ks-root-en .acc-body li:before{ content:''; width:5px; height:5px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+
+/* ===== about / sustainability ===== */
+#ks-root-en .about-card{ margin:0 18px 16px; padding:18px; border-radius:18px; background:var(--card); border:1px solid var(--border); }
+#ks-root-en .about-card p{ font-size:12px; color:var(--text-dim); line-height:1.9; }
+#ks-root-en .stat-row{ display:flex; gap:10px; margin:14px 0 22px; padding:0 18px; }
+#ks-root-en .stat{ flex:1; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 8px; text-align:center; }
+#ks-root-en .stat b{ font-family:'Sora',sans-serif; font-size:17px; color:var(--accent); display:block; }
+#ks-root-en .stat span{ font-size:9px; color:var(--text-faint); }
+#ks-root-en .sustain-card{
+  margin:0 18px 24px; border-radius:18px; padding:18px; position:relative; overflow:hidden;
+  background:linear-gradient(150deg, var(--green-dim), var(--card) 70%); border:1px solid var(--border);
+}
+#ks-root-en .sustain-badge{ display:inline-flex; align-items:center; gap:6px; background:rgba(56,226,154,.14); color:var(--green);
+  font-size:10px; font-weight:800; padding:5px 10px; border-radius:20px; margin-bottom:10px; }
+#ks-root-en .sustain-card h4{ font-family:'Sora',sans-serif; font-size:14px; margin-bottom:8px; }
+#ks-root-en .sustain-card p{ font-size:11.5px; line-height:1.8; color:var(--text-dim); }
+
+/* ===== contact page ===== */
+#ks-root-en .big-btn{ margin:0 18px 12px; display:flex; align-items:center; gap:13px; padding:15px; border-radius:16px; border:1px solid var(--border); text-decoration:none; cursor:pointer; }
+#ks-root-en .big-btn .bi{ width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+#ks-root-en .big-btn b{ font-size:12.5px; display:block; color:var(--text); }
+#ks-root-en .big-btn span{ font-size:11px; color:var(--text-faint); direction:ltr; display:block; }
+#ks-root-en .form-card{ margin:18px 18px 24px; padding:16px; border-radius:18px; background:var(--card); border:1px solid var(--border); }
+#ks-root-en .form-card h4{ font-family:'Sora',sans-serif; font-size:13.5px; margin-bottom:12px; }
+#ks-root-en .field{ margin-bottom:10px; }
+#ks-root-en .field label{ font-size:10px; color:var(--text-faint); display:block; margin-bottom:5px; }
+#ks-root-en .field input, #ks-root-en .field textarea{
+  width:100%; background:var(--bg-elev); border:1px solid var(--border); border-radius:11px; padding:10px 12px;
+  color:var(--text); font-family:'Inter',sans-serif; font-size:12px; resize:none;
+}
+#ks-root-en .field textarea{ height:64px; }
+#ks-root-en .submit-btn{ width:100%; background:var(--accent); color:#05262B; font-weight:800; font-size:12.5px; padding:12px; border-radius:12px; border:none; cursor:pointer; margin-top:4px; font-family:'Inter',sans-serif; }
+#ks-root-en .toast{ position:absolute; bottom:96px; left:50%; transform:translateX(-50%) translateY(20px); background:#101820; color:#fff; padding:10px 18px; border-radius:30px; font-size:11px; border:1px solid var(--border); opacity:0; transition:all .35s ease; z-index:80; white-space:nowrap; }
+#ks-root-en .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ===== floating whatsapp ===== */
+#ks-root-en .fab{ position:absolute; bottom:92px; right:16px; width:48px; height:48px; border-radius:50%; background:var(--wa); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(37,211,102,.4); z-index:60; cursor:pointer; text-decoration:none; }
+
+/* ===== bottom nav ===== */
+#ks-root-en .bottomnav{
+  position:absolute; bottom:0; left:0; right:0; height:78px; background:var(--bg-elev); border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-around; padding-bottom:14px; z-index:70;
+}
+#ks-root-en .navbtn{ display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--text-faint); cursor:pointer; width:60px; }
+#ks-root-en .navbtn.active{ color:var(--accent); }
+#ks-root-en .navbtn span{ font-size:9px; font-weight:700; }
+#ks-root-en .navbtn .dot{ width:4px; height:4px; border-radius:50%; background:var(--accent); opacity:0; transition:opacity .2s; }
+#ks-root-en .navbtn.active .dot{ opacity:1; }
+
+.ks-en-page{ display:none; }
+.ks-en-page.active{ display:block; }
+</style>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="statusbar">
+    <span id="ks-clock-en">9:41</span>
+    <span style="display:flex; gap:5px; align-items:center;">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="1" y="1" width="13" height="9" rx="2" stroke="currentColor"/><rect x="2.3" y="2.3" width="9" height="6.4" rx="1" fill="currentColor"/><path d="M15.5 4V7" stroke="currentColor" stroke-linecap="round"/></svg>
+    </span>
+  </div>
+
+  <!-- SPLASH -->
+  <div class="splash" id="ksSplashEn">
+    <div class="bolt-wrap">
+      <div class="bolt-ring"></div><div class="bolt-ring d2"></div><div class="bolt-ring d3"></div>
+      <div class="bolt-core">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#04141A"/></svg>
+      </div>
+    </div>
+    <div class="splash-title">Smart <span>Electrician</span></div>
+    <div class="splash-tag">SMART ELECTRIC · SMART HOME · SUSTAINABLE ENERGY</div>
+    <div class="splash-hash">#SmartElectricalSystem</div>
+  </div>
+
+  <!-- ================= HOME ================= -->
+  <div class="screen ks-en-page active" id="page-home-en">
+    <div class="topbar">
+      <h1>Welcome 👋</h1>
+      <div style="display:flex; gap:8px;">
+        <div class="icon-btn" onclick="ksToggleThemeEn()" title="Dark Mode">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="eyebrow">⚡ Smart Electrician System</div>
+        <h2>Smart Electrical <em>Solutions</em><br>Sustainable <em>Energy</em></h2>
+        <p>Installation, maintenance, smart homes, protection systems, and solar energy — professional expertise you can trust.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="ksGotoEn('services')">Browse Services</button>
+          <button class="btn-ghost" onclick="ksGotoEn('contact')">Book a Visit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider">
+      <div class="slide-track" id="ksSlideTrackEn">
+        <div class="slide s1">
+          <div class="slide-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDBB3B" stroke-width="2"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <div><b>Solar Energy Offers</b><span>Save up to 40% on your bill</span></div>
+        </div>
+        <div class="slide s2">
+          <div class="slide-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2BE0F0" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <div><b>Smart Homes, Made Simple</b><span>Full control from your phone</span></div>
+        </div>
+        <div class="slide s3">
+          <div class="slide-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38E29A" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7l-9-5Z"/></svg></div>
+          <div><b>24/7 Protection</b><span>Cameras & theft/fire alarms</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label"><h3>Most Requested</h3><a onclick="ksGotoEn('services')">See all ›</a></div>
+    <div class="chip-grid">
+      <div class="chip" onclick="ksGotoEn('services')">
+        <div class="chip-ic" style="background:var(--accent-dim)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BE0F0" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
+        <span>Electrical Setup</span>
+      </div>
+      <div class="chip" onclick="ksGotoEn('services')">
+        <div class="chip-ic" style="background:var(--amber-dim)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FDBB3B" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <span>Smart Homes</span>
+      </div>
+      <div class="chip" onclick="ksGotoEn('services')">
+        <div class="chip-ic" style="background:var(--green-dim)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38E29A" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 9V6a2 2 0 0 1 2-2h3M21 9V6a2 2 0 0 0-2-2h-3M3 15v3a2 2 0 0 0 2 2h3M21 15v3a2 2 0 0 1-2 2h-3"/></svg></div>
+        <span>Surveillance</span>
+      </div>
+      <div class="chip" onclick="ksGotoEn('services')">
+        <div class="chip-ic" style="background:rgba(56,226,154,.14)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38E29A" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+        <span>Solar Energy</span>
+      </div>
+    </div>
+
+    <div class="section-label"><h3>Quick Contact</h3></div>
+    <div class="contact-row">
+      <a class="cbtn wa" href="https://wa.me/201091145417" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 2 .9 2.1c.1.2.1.4 0 .6-.5 1-1 .9-.5 1.7.9 1.5 1.8 2.1 3.2 2.8.2.1.4.1.6-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.5Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a class="cbtn call" href="tel:+201111280716">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2BE0F0" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg>
+        <span>Call Now</span>
+      </a>
+      <a class="cbtn mail" href="mailto:khaledsmarthome85@gmail.com">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDBB3B" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+        <span>Email</span>
+      </a>
+    </div>
+
+    <div class="section-label"><h3>Latest Projects</h3><a onclick="ksGotoEn('portfolio')">View all ›</a></div>
+    <div class="p-scroll">
+      <a class="p-card" href="https://bit.ly/4w296Pk" target="_blank" rel="noopener">
+        <div class="p-thumb g1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2BE0F0" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 5-6 4 5"/></svg></div>
+        <div class="p-body"><b>Villa Installation</b><span>New Cairo</span></div>
+      </a>
+      <a class="p-card" href="https://bit.ly/4eSAMiz" target="_blank" rel="noopener">
+        <div class="p-thumb g2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FDBB3B" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 5-6 4 5"/></svg></div>
+        <div class="p-body"><b>Full Smart Home</b><span>Sheikh Zayed</span></div>
+      </a>
+    </div>
+
+    <div class="ad-slot">Ad Space (Banner Ad)</div>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <div class="screen ks-en-page" id="page-services-en">
+    <div class="topbar"><h1>Our Services</h1><div class="icon-btn" onclick="ksToggleThemeEn()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></div></div>
+    <div class="acc" id="ksAccEn">
+      <div class="acc-item open">
+        <div class="acc-head" onclick="ksAccToggleEn(this)">
+          <div class="acc-head-l">
+            <div class="acc-ic" style="background:var(--accent-dim)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2BE0F0" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
+            <div><b>General Electrical Services</b><small>Installation, maintenance, panels</small></div>
+          </div>
+          <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <ul>
+            <li>Electrical installation & finishing for homes, businesses, and villas</li>
+            <li>Electrical fault repair</li>
+            <li>Installation of electrical panels</li>
+            <li>Cable and wiring extension</li>
+            <li>Installation of protection systems and circuit breakers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-head" onclick="ksAccToggleEn(this)">
+          <div class="acc-head-l">
+            <div class="acc-ic" style="background:var(--amber-dim)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FDBB3B" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <div><b>Smart Home Services</b><small>Control, automation, AI</small></div>
+          </div>
+          <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <ul>
+            <li>Smart lighting control</li>
+            <li>Smart control of electrical appliances</li>
+            <li>Remote mobile control</li>
+            <li>Voice control systems</li>
+            <li>Integration of artificial intelligence technologies</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-head" onclick="ksAccToggleEn(this)">
+          <div class="acc-head-l">
+            <div class="acc-ic" style="background:var(--green-dim)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38E29A" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7l-9-5Z"/></svg></div>
+            <div><b>Security & Protection Systems</b><small>Cameras, alarms, access control</small></div>
+          </div>
+          <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <ul>
+            <li>Installation of surveillance cameras</li>
+            <li>Theft and fire alarm systems</li>
+            <li>Access control systems</li>
+            <li>Smart intercom systems</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <div class="acc-head" onclick="ksAccToggleEn(this)">
+          <div class="acc-head-l">
+            <div class="acc-ic" style="background:rgba(56,226,154,.14)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38E29A" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+            <div><b>Energy & Sustainability Systems</b><small>Solar, UPS, conservation</small></div>
+          </div>
+          <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="acc-body">
+          <ul>
+            <li>Installation of solar energy systems</li>
+            <li>Energy conservation solutions</li>
+            <li>Uninterruptible power supply & backup systems</li>
+            <li>Smart and sustainable energy solutions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ad-slot">Ad Space (Native Ad)</div>
+  </div>
+
+  <!-- ================= PORTFOLIO ================= -->
+  <div class="screen ks-en-page" id="page-portfolio-en">
+    <div class="topbar"><h1>Our Projects</h1><div class="icon-btn" onclick="ksToggleThemeEn()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></div></div>
+    <div class="section-label"><h3>Completed projects & site visits</h3></div>
+    <div class="acc" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <a class="p-card" style="min-width:auto" href="https://bit.ly/4w296Pk" target="_blank" rel="noopener">
+        <div class="p-thumb g1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2BE0F0" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 5-6 4 5"/></svg></div>
+        <div class="p-body"><b>Villa Setup</b><span>New Cairo</span></div>
+      </a>
+      <a class="p-card" style="min-width:auto" href="https://bit.ly/4eSAMiz" target="_blank" rel="noopener">
+        <div class="p-thumb g2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FDBB3B" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 5-6 4 5"/></svg></div>
+        <div class="p-body"><b>Smart Home</b><span>Sheikh Zayed</span></div>
+      </a>
+      <a class="p-card" style="min-width:auto" href="https://bit.ly/4udhZEh" target="_blank" rel="noopener">
+        <div class="p-thumb g3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38E29A" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 5-6 4 5"/></svg></div>
+        <div class="p-body"><b>Security System</b><span>Nasr City</span></div>
+      </a>
+      <a class="p-card" style="min-width:auto" href="https://bit.ly/4ly3KXL" target="_blank" rel="noopener">
+        <div class="p-thumb g4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B48CFF" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 5-6 4 5"/></svg></div>
+        <div class="p-body"><b>Solar Panels</b><span>6th of October</span></div>
+      </a>
+      <a class="p-card" style="min-width:auto; grid-column:span 2;" href="https://bit.ly/4fgmeJZ" target="_blank" rel="noopener">
+        <div class="p-thumb g5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF8FA8" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 5-6 4 5"/></svg></div>
+        <div class="p-body"><b>Main Distribution Panel</b><span>Fifth Settlement</span></div>
+      </a>
+    </div>
+    <div class="ad-slot">Ad Space (Interstitial on navigation)</div>
+  </div>
+
+  <!-- ================= ABOUT / SUSTAINABILITY ================= -->
+  <div class="screen ks-en-page" id="page-about-en">
+    <div class="topbar"><h1>About Us</h1><div class="icon-btn" onclick="ksToggleThemeEn()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></div></div>
+
+    <div class="about-card">
+      <p>Smart Electrician System delivers smart, sustainable electrical solutions using the latest technologies — from installation and maintenance to smart homes, protection systems, and renewable energy — backed by a specialized team that puts customer satisfaction and safety first.</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><b>500+</b><span>Projects Delivered</span></div>
+      <div class="stat"><b>24/7</b><span>Tech Support</span></div>
+      <div class="stat"><b>100%</b><span>Quality Guaranteed</span></div>
+    </div>
+
+    <div class="sustain-card">
+      <div class="sustain-badge">🌱 Zayed Sustainability Initiative</div>
+      <h4>Supporting the Zayed Sustainability Initiative</h4>
+      <p>The Smart Electricity System supports the Zayed Sustainability Initiative and strives to provide smart and sustainable electrical solutions that contribute to energy conservation and improve resource efficiency, keeping pace with the latest global technologies.</p>
+    </div>
+
+    <div class="section-label"><h3>Why Us?</h3></div>
+    <div class="acc" style="margin-bottom:20px;">
+      <div class="p-card" style="min-width:auto; display:flex; align-items:center; gap:12px; padding:13px; flex-direction:row;">
+        <div class="acc-ic" style="background:var(--accent-dim); flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BE0F0" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg></div>
+        <span style="font-size:12px; color:var(--text-dim);">A technical team trained on the latest electrical and smart home systems</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="screen ks-en-page" id="page-contact-en">
+    <div class="topbar"><h1>Contact Us</h1><div class="icon-btn" onclick="ksToggleThemeEn()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></div></div>
+
+    <a class="big-btn" href="https://wa.me/201091145417" target="_blank" rel="noopener" style="background:rgba(37,211,102,.08);">
+      <div class="bi" style="background:rgba(37,211,102,.16);"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 2 .9 2.1c.1.2.1.4 0 .6-.5 1-1 .9-.5 1.7.9 1.5 1.8 2.1 3.2 2.8.2.1.4.1.6-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.5Z"/></svg></div>
+      <div><b>WhatsApp Technical Support</b><span>+20 109 114 5417</span></div>
+    </a>
+    <a class="big-btn" href="tel:+201111280716" style="background:var(--accent-dim);">
+      <div class="bi" style="background:rgba(43,224,240,.16);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2BE0F0" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2Z"/></svg></div>
+      <div><b>Direct Call & Site Visits</b><span>+20 111 128 0716</span></div>
+    </a>
+    <a class="big-btn" href="mailto:khaledsmarthome85@gmail.com" style="background:var(--amber-dim);">
+      <div class="bi" style="background:rgba(253,187,59,.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDBB3B" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg></div>
+      <div><b>Email</b><span>khaledsmarthome85@gmail.com</span></div>
+    </a>
+
+    <div class="form-card">
+      <h4>Quick Contact Form</h4>
+      <form onsubmit="ksSubmitFormEn(event)">
+        <div class="field"><label>Name</label><input type="text" placeholder="Enter your name" required></div>
+        <div class="field"><label>Phone Number</label><input type="tel" placeholder="+20 1xx xxx xxxx" required></div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell us about the service you need"></textarea></div>
+        <button type="submit" class="submit-btn">Send Request</button>
+      </form>
+    </div>
+  </div>
+
+  <a class="fab" href="https://wa.me/201091145417" target="_blank" rel="noopener">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 2 .9 2.1c.1.2.1.4 0 .6-.5 1-1 .9-.5 1.7.9 1.5 1.8 2.1 3.2 2.8.2.1.4.1.6-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.2.1.9-.1 1.5Z"/></svg>
+  </a>
+
+  <div class="toast" id="ksToastEn">Your request has been sent — we'll be in touch soon ✅</div>
+
+  <div class="bottomnav">
+    <div class="navbtn active" data-page="home" onclick="ksGotoEn('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span>Home</span><div class="dot"></div>
+    </div>
+    <div class="navbtn" data-page="services" onclick="ksGotoEn('services')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 1.4 0l1.6-1.6a5 5 0 0 1-6.7 6.7l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a5 5 0 0 1 6.7-6.7l-1.6 1.6a1 1 0 0 0 0 1.4Z"/></svg>
+      <span>Services</span><div class="dot"></div>
+    </div>
+    <div class="navbtn" data-page="portfolio" onclick="ksGotoEn('portfolio')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 15 5-5 4 4 5-6 4 5"/></svg>
+      <span>Projects</span><div class="dot"></div>
+    </div>
+    <div class="navbtn" data-page="about" onclick="ksGotoEn('about')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span>About</span><div class="dot"></div>
+    </div>
+    <div class="navbtn" data-page="contact" onclick="ksGotoEn('contact')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v13H7l-3 3V4Z"/></svg>
+      <span>Contact</span><div class="dot"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script>
+(function(){
+  var root = document.getElementById('ks-root-en');
+  root.setAttribute('dir','ltr');
+  root.setAttribute('lang','en');
+  root.dataset.theme = 'dark';
+
+  function ksClockEn(){
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    document.getElementById('ks-clock-en').textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+  }
+  ksClockEn(); setInterval(ksClockEn, 30000);
+
+  setTimeout(function(){
+    document.getElementById('ksSplashEn').classList.add('hide');
+  }, 2000);
+  document.getElementById('ksSplashEn').addEventListener('click', function(){
+    this.classList.add('hide');
+  });
+
+  var track = document.getElementById('ksSlideTrackEn');
+  var slideIdx = 0;
+  setInterval(function(){
+    slideIdx = (slideIdx+1) % 3;
+    track.scrollTo({left: track.offsetWidth*slideIdx, behavior:'smooth'});
+  }, 3500);
+
+  window.ksGotoEn = function(page){
+    document.querySelectorAll('.ks-en-page').forEach(function(p){p.classList.remove('active');});
+    document.getElementById('page-'+page+'-en').classList.add('active');
+    document.querySelectorAll('#ks-root-en .navbtn').forEach(function(b){
+      b.classList.toggle('active', b.dataset.page === page);
+    });
+    document.getElementById('page-'+page+'-en').scrollTop = 0;
+  };
+
+  window.ksAccToggleEn = function(headEl){
+    var item = headEl.parentElement;
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('#ksAccEn .acc-item').forEach(function(i){ i.classList.remove('open'); });
+    if(!wasOpen) item.classList.add('open');
+  };
+
+  window.ksToggleThemeEn = function(){
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  };
+
+  window.ksSubmitFormEn = function(e){
+    e.preventDefault();
+    var toast = document.getElementById('ksToastEn');
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 2800);
+    e.target.reset();
+  };
+})();
+</script>
+</div>
